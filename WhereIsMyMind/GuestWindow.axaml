@@ -1,0 +1,59 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="WhereIsMyMind.GuestWindow"
+        WindowStartupLocation="CenterScreen"
+        CanResize="False"
+        Width="900"
+        Height="600"
+        Title="GuestWindow">
+  <DockPanel>
+        <Border DockPanel.Dock="Top" 
+                Background="#7FFF00" 
+                Padding="10">
+            <Grid ColumnDefinitions="*, Auto">
+                
+                <StackPanel Orientation="Horizontal" 
+                            Spacing="10"
+                            HorizontalAlignment="Left">
+                    <Image Source="/Assets/Icon.JPG" 
+                           Width="32" 
+                           Height="32"/>
+                    <TextBlock Text="Гостевой режим" 
+                               FontSize="18" 
+                               FontWeight="Bold"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+                
+                <Button Grid.Column="1" 
+                        x:Name="btnBack"
+                        Content="← Назад"
+                        Background="#00FA9A"
+                        Padding="15,5"
+                        Click="btnBack_Click"
+                        />
+            </Grid>
+        </Border>
+        <Border Padding="10">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" 
+                           Text="Каталог товаров" 
+                           FontSize="16" 
+                           FontWeight="Bold"
+                           Margin="0,0,0,10"/>
+                
+                <ScrollViewer>
+                    <ItemsControl x:Name="ProductsContainer">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Spacing="10"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </DockPanel>
+</Window>

@@ -1,0 +1,93 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="WhereIsMyMind.ProductsWindow"
+        Width="900"
+        Height="700"
+        WindowStartupLocation="CenterOwner"
+        Icon="/Assets/Icon.ico"
+        Title="ProductsWindow">
+   <DockPanel>
+        <Border DockPanel.Dock="Top" 
+                Background="#7FFF00" 
+                Padding="10"
+                CornerRadius="0">
+            <TextBlock Text="Каталог товаров" 
+                       FontSize="20" 
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"/>
+        </Border>
+        
+        <Border x:Name="panelFilters" 
+                DockPanel.Dock="Top" 
+                Padding="15"
+                Background="#F0F0F0"
+                IsVisible="False">
+            
+            <StackPanel Orientation="Horizontal" 
+                        HorizontalAlignment="Center"
+                        Spacing="20">
+                
+                <StackPanel Orientation="Vertical" 
+                            Width="300">
+                    <TextBlock Text="Поиск:" 
+                               FontSize="12" 
+                               Margin="0,0,0,3"/>
+                    <TextBox x:Name="txtSearch" 
+                             Watermark="Введите название, категорию..."
+                             Height="30"
+                             Padding="5"/>
+                </StackPanel>
+                
+                <StackPanel Orientation="Vertical" 
+                            Width="150">
+                    <TextBlock Text="Сортировка:" 
+                               FontSize="12" 
+                               Margin="0,0,0,3"/>
+                    <ComboBox x:Name="cmbSort" 
+                              SelectedIndex="0"
+                              Height="30"
+                              Padding="5">
+                        <ComboBoxItem>Без сортировки</ComboBoxItem>
+                        <ComboBoxItem>По возрастанию остатка</ComboBoxItem>
+                        <ComboBoxItem>По убыванию остатка</ComboBoxItem>
+                    </ComboBox>
+                </StackPanel>
+                
+                <StackPanel Orientation="Vertical" 
+                            Width="200">
+                    <TextBlock Text="Поставщик:" 
+                               FontSize="12" 
+                               Margin="0,0,0,3"/>
+                    <ComboBox x:Name="cmbSupplierFilter" 
+                              Height="30"
+                              Padding="5"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        
+        <!-- Статистика -->
+        <StackPanel DockPanel.Dock="Top" 
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Margin="10"
+                    Spacing="20">
+            <TextBlock x:Name="txtTotalProducts" 
+                       FontSize="14"
+                       Background="#7FFF00"
+                       Padding="5"/>
+        </StackPanel>
+        
+        <ScrollViewer Margin="10">
+            <ItemsControl x:Name="ProductsContainer">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Spacing="10"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

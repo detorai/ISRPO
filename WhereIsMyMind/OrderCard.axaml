@@ -1,0 +1,78 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="WhereIsMyMind.OrderCard">
+     <Border BorderBrush="Gray" 
+            BorderThickness="1" 
+            CornerRadius="5"
+            Padding="15"
+            Background="White">
+        
+        <Grid RowDefinitions="Auto, Auto, Auto, Auto"
+              ColumnDefinitions="Auto, *"
+              RowSpacing="10"
+              ColumnSpacing="10">
+            <TextBlock Grid.Row="0" 
+                       Grid.ColumnSpan="2"
+                       x:Name="txtOrderArticle" 
+                       FontSize="16" 
+                       FontWeight="Bold"
+                       Foreground="Black"
+                       TextWrapping="Wrap"/>
+            
+            <TextBlock Grid.Row="1" 
+                       Grid.Column="0"
+                       Text="Статус заказа:" 
+                       FontSize="14" 
+                       FontWeight="Bold"
+                       Foreground="Black"
+                       VerticalAlignment="Center"/>
+            <Border Grid.Row="1" 
+                    Grid.Column="1"
+                    x:Name="statusBorder"
+                    CornerRadius="3"
+                    Padding="8,3"
+                    HorizontalAlignment="Left">
+                <TextBlock x:Name="txtOrderStatus" 
+                           FontSize="13"
+                           FontWeight="Bold"
+                           Foreground="White"/>
+            </Border>
+
+            <TextBlock Grid.Row="2" 
+                       Grid.Column="0"
+                       Text="Адрес пункта выдачи:" 
+                       FontSize="14" 
+                       Foreground="Black"
+                       FontWeight="Bold"/>
+            <TextBlock Grid.Row="2" 
+                       Grid.Column="1"
+                       x:Name="txtDeliveryAddress" 
+                       FontSize="14"
+                       Foreground="Black"
+                       TextWrapping="Wrap"/>
+            
+            <TextBlock Grid.Row="3" 
+                       Grid.Column="0"
+                       Text="Дата заказа:" 
+                       FontSize="14" 
+                       Foreground="Black"
+                       FontWeight="Bold"/>
+            <Grid Grid.Row="3" 
+                  Grid.Column="1"
+                  ColumnDefinitions="1*, 1*">
+                <TextBlock Grid.Column="0"
+                           x:Name="txtOrderDate" 
+                           Foreground="Black"
+                           FontSize="14"/>
+                <TextBlock Grid.Column="1"
+                           x:Name="txtDeliveryDate" 
+                           FontSize="14"
+                           Foreground="Black"
+                           HorizontalAlignment="Right"/>
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>

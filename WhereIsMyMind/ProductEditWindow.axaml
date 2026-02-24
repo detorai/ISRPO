@@ -1,0 +1,142 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="WhereIsMyMind.ProductEditWindow"
+        Width="600"
+        Height="700"
+        WindowStartupLocation="CenterOwner"
+        Icon="/Assets/Icon.ico"
+        Title="ProductEditWindow">
+  <ScrollViewer>
+        <StackPanel Margin="20" Spacing="15">
+            
+            <Border Background="#7FFF00" 
+                    Padding="10"
+                    CornerRadius="5">
+                <TextBlock x:Name="txtWindowTitle" 
+                           Text="Добавление товара"
+                           FontSize="18" 
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"/>
+            </Border>
+            
+            <StackPanel HorizontalAlignment="Center">
+                <Border BorderBrush="Gray" 
+                        BorderThickness="1"
+                        CornerRadius="5"
+                        Width="200"
+                        Height="200">
+                    <Image x:Name="imgProduct" 
+                           Stretch="UniformToFill"
+                           Source="/Assets/picture.png"/>
+                </Border>
+                
+                <Button x:Name="btnSelectImage" 
+                        Content="Выбрать изображение"
+                        Margin="0,5"
+                        Background="#00FA9A"
+                        HorizontalAlignment="Center"
+                        Click="btnSelectImage_Click"
+                        />
+            </StackPanel>
+            
+            <TextBlock Text="Название товара:*" FontSize="14"/>
+            <TextBox x:Name="txtProductName" 
+                     Watermark="Введите название"
+                     Padding="8"/>
+            
+            <TextBlock Text="Артикул:*" FontSize="14"/>
+            <TextBox x:Name="txtArticle" 
+                     Watermark="Введите артикул"
+                     Padding="8"/>
+            
+            <TextBlock Text="Категория:*" FontSize="14"/>
+            <ComboBox x:Name="cmbCategory" 
+                      Padding="8"
+                      SelectedIndex="0"/>
+            
+            <TextBlock Text="Описание:" FontSize="14"/>
+            <TextBox x:Name="txtDescription" 
+                     Watermark="Введите описание"
+                     Height="80"
+                     TextWrapping="Wrap"
+                     AcceptsReturn="True"
+                     Padding="8"/>
+            
+            <TextBlock Text="Производитель:*" FontSize="14"/>
+            <ComboBox x:Name="cmbManufacturer" 
+                      Padding="8"
+                      SelectedIndex="0"/>
+            
+            <TextBlock Text="Поставщик:*" FontSize="14"/>
+            <ComboBox x:Name="cmbSupplier" 
+                      Padding="8"
+                      SelectedIndex="0"/>
+            
+            <Grid ColumnDefinitions="1*, 1*" ColumnSpacing="10">
+                <StackPanel>
+                    <TextBlock Text="Цена:*" FontSize="14"/>
+                    <TextBox x:Name="txtPrice" 
+                             Watermark="0"
+                             Padding="8"/>
+                </StackPanel>
+                
+                <StackPanel>
+                    <TextBlock Text="Скидка %:" FontSize="14"/>
+                    <TextBox x:Name="txtDiscount" 
+                             Text="0"
+                             Watermark="0"
+                             Padding="8"/>
+                </StackPanel>
+            </Grid>
+            
+            <Grid ColumnDefinitions="1*, 1*" ColumnSpacing="10">
+                <StackPanel>
+                    <TextBlock Text="Количество:*" FontSize="14"/>
+                    <TextBox x:Name="txtQuantity" 
+                             Watermark="0"
+                             Padding="8"/>
+                </StackPanel>
+                
+                <StackPanel>
+                    <TextBlock Text="Ед. измерения:*" FontSize="14"/>
+                    <TextBox x:Name="txtUnit" 
+                             Watermark="шт, кг..."
+                             Padding="8"/>
+                </StackPanel>
+            </Grid>
+            
+            <StackPanel Orientation="Horizontal" 
+                        HorizontalAlignment="Center"
+                        Spacing="10"
+                        Margin="0,20">
+                
+                <Button x:Name="btnSave" 
+                        Content="Сохранить"
+                        Width="120"
+                        Height="35"
+                        Background="#00FA9A"
+                        Click="btnSave_Click"
+                        />
+                
+                <Button x:Name="btnDelete" 
+                        Content="Удалить"
+                        Width="120"
+                        Height="35"
+                        Background="#FFB0B0"
+                        IsVisible="False"
+                        Click="btnDelete_Click"
+                        />
+                
+                <Button x:Name="btnCancel" 
+                        Content="Отмена"
+                        Width="120"
+                        Height="35"
+                        Click="btnCancel_Click"
+                        />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

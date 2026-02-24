@@ -1,0 +1,32 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="WhereIsMyMind.OrdersWindow"
+        Width="800"
+        Height="600"
+        WindowStartupLocation="CenterOwner"
+        Icon="/Assets/Icon.ico"
+        Title="OrdersWindow">
+  <DockPanel>
+        <Border DockPanel.Dock="Top" 
+                Background="#7FFF00" 
+                Padding="10">
+            <TextBlock Text="Список заказов" 
+                       FontSize="20" 
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"/>
+        </Border>
+
+        <ScrollViewer Margin="10">
+            <ItemsControl x:Name="OrdersContainer">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Spacing="15"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

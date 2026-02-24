@@ -1,0 +1,95 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="600"
+        x:Class="WhereIsMyMind.MainMenu"
+        WindowStartupLocation="CenterScreen"
+        CanResize="False"
+        Width="900"
+        Height="600"
+        Title="MainMenu">
+  <DockPanel>
+        <Border DockPanel.Dock="Top" 
+                Background="#7FFF00" 
+                Padding="10">
+            <Grid ColumnDefinitions="*, Auto">
+                <StackPanel Orientation="Horizontal" 
+                            Spacing="10"
+                            HorizontalAlignment="Left">
+                    <Image Source="/Assets/Icon.JPG" 
+                           Width="32" 
+                           Height="32"/>
+                    <TextBlock Text="ООО «Обувь»" 
+                               FontSize="18" 
+                               FontWeight="Bold"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+                
+                <StackPanel Grid.Column="1" 
+                            Orientation="Horizontal" 
+                            Spacing="10"
+                            HorizontalAlignment="Right">
+                    <TextBlock x:Name="txtUserInfo" 
+                               Text="Пользователь"
+                               FontSize="14"
+                               VerticalAlignment="Center"/>
+                    
+                    <Button x:Name="btnLogout" 
+                            Content="Выйти"
+                            Background="#00FA9A"
+                            Padding="10,5"
+                            Click="btnLogout_Click"
+                            />
+                </StackPanel>
+            </Grid>
+        </Border>
+        
+        <Border DockPanel.Dock="Left" 
+                Width="200"
+                Background="#F0F0F0">
+            <StackPanel Spacing="5" 
+                        Margin="10">
+                
+                <TextBlock Text="Навигация" 
+                           FontSize="16" 
+                           FontWeight="Bold"
+                           Margin="0,0,0,10"/>
+                
+                <Button x:Name="btnProducts" 
+                        Content="Товары"
+                        Height="40"
+                        HorizontalAlignment="Stretch"
+                        Click="btnProducts_Click"
+                        />
+                
+                <Button x:Name="btnOrders" 
+                        Content="Заказы"
+                        Height="40"
+                        HorizontalAlignment="Stretch"
+                        IsVisible="False"
+                        Click="btnOrders_Click"
+                        />
+                
+                <Button x:Name="btnAddProduct" 
+                        Content="Добавить товар"
+                        Height="40"
+                        HorizontalAlignment="Stretch"
+                        IsVisible="False"
+                        Click="btnAddProduct_Click"
+                        />
+                
+                <Button x:Name="btnAddOrder" 
+                        Content="Новый заказ"
+                        Height="40"
+                        HorizontalAlignment="Stretch"
+                        IsVisible="False"
+                        Click="btnAddOrder_Click"/>
+            </StackPanel>
+        </Border>
+        
+        <Border Padding="10">
+            <ContentControl x:Name="ContentArea"/>
+        </Border>
+    </DockPanel>
+</Window>

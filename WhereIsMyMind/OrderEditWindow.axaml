@@ -1,0 +1,86 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="WhereIsMyMind.OrderEditWindow"
+        Width="600"
+        Height="400"
+        WindowStartupLocation="CenterOwner"
+        Icon="/Assets/Icon.ico"
+        Title="OrderEditWindow">
+  <ScrollViewer>
+        <StackPanel Margin="20" Spacing="15">
+            
+            <Border Background="#7FFF00" 
+                    Padding="10"
+                    CornerRadius="5">
+                <TextBlock x:Name="txtWindowTitle" 
+                           Text="Добавление заказа"
+                           FontSize="18" 
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"/>
+            </Border>
+            
+
+            <TextBlock Text="Содержимое заказа" 
+                       FontSize="16" 
+                       FontWeight="Bold"
+                       Margin="0,5,0,5"/>
+            
+
+            <TextBlock Text="Артикул:" FontSize="14"/>
+            <TextBox x:Name="txtOrderNumber" 
+                     Watermark="Введите артикул заказа"
+                     Padding="8"/>
+
+            <TextBlock Text="Статус:" FontSize="14"/>
+            <ComboBox x:Name="cmbOrderStatus" 
+                      Padding="8"/>
+            
+        
+            <TextBlock Text="Адрес доставки:" FontSize="14"/>
+            <ComboBox x:Name="cmbAddress" 
+                      Padding="8"/>
+            
+
+            <TextBlock Text="Дата заказа:" FontSize="14"/>
+            <DatePicker x:Name="dateOrderDate" 
+                        Padding="5"/>
+            
+
+            <TextBlock Text="Дата доставки:" FontSize="14"/>
+            <DatePicker x:Name="dateDeliveryDate" 
+                        Padding="5"/>
+            
+
+            <StackPanel Orientation="Horizontal" 
+                        HorizontalAlignment="Center"
+                        Spacing="10"
+                        Margin="0,20">
+                
+                <Button x:Name="btnSave" 
+                        Content="Сохранить"
+                        Width="120"
+                        Height="35"
+                        Background="#00FA9A"
+                        Click="btnSave_Click"
+                        />
+                
+                <Button x:Name="btnDelete" 
+                        Content="Удалить"
+                        Width="120"
+                        Height="35"
+                        Background="#FFB0B0"
+                        Click="btnDelete_Click"
+                        IsVisible="False"/>
+                
+                <Button x:Name="btnCancel" 
+                        Content="Отмена"
+                        Click="btnCancel_Click"
+                        Width="120"
+                        Height="35"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>
